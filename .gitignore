@@ -1,0 +1,8 @@
+# Mengabaikan semua folder virtual environment Python
+venv/
+.venv/
+ENV/
+
+# Mengabaikan file cache Python
+__pycache__/
+*.pyc
