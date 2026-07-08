@@ -25,5 +25,5 @@ data=[{'id': 'v1_Chd6NzlOYXVDeUNMYUY0LUVQZ3EzZTRRTRIXejc5TmF1Q3lDTGFGNC1FUGdxM2U
   'object': 'interaction', 
   'model': 'gemini-2.5-flash-lite'}]
 
-text= data[0]['steps'][1]['content'][0]['text']
+text= data[0]['steps'][1]['content'][0][]
 print(text)
