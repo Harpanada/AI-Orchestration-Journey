@@ -7,10 +7,6 @@ import json
  
 waktu_mulai = time.perf_counter()
 
- 
-
-
-
 async def fetch(sesion):
      #Weather API Url
      url_list=[ "https://api.open-meteo.com/v1/forecast?latitude=-6.2146&longitude=106.8451&hourly=temperature_2m,wind_speed_10m&timezone=auto",
@@ -97,7 +93,7 @@ async def main():
 
             ai_result=await asyncio.gather(ai_task)
             ai_resp_status,ai_resp_data=ai_result[0]
-            # print()
+          
             if ai_resp_status == 200:
                 ai_text_response = ai_resp_data['steps'][1]['content'][0]['text']
                 print(f"Jawaban AI (Raw Text): {ai_text_response}")
@@ -112,14 +108,8 @@ async def main():
                     print(f"Gagal membedah JSON dari AI: {e}")
             else:
                 print(f'Data Error: {ai_resp_status}')
-            # for i, resp in enumerate(ai_responses):
-            #      if resp:
-            #         print(f"Jawaban AI ke-{i+1}: {resp['steps'][1]['content'][0]['text']}")
-            #      else:
-            #         print(f"Agen ke-{i+1} gagal memberikan laporan.")
         else:
             print(f'Data tidak valid atau gagal diambil,Error {weather_resp_status}')
-
 
 if __name__ == "__main__":
     asyncio.run(main())
